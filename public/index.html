@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Experiencia interactiva</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+    #status { margin-top: 1em; font-size: 1.2em; color: green; }
+  </style>
+</head>
+<body>
+  <h1>Sube tu archivo</h1>
+  <input type="file" id="archivo" />
+  <button id="enviar">Enviar</button>
+  <div id="status"></div>
+  <audio id="ding" src="success.mp3" preload="auto"></audio>
+
+  <script>
+    document.getElementById('enviar').addEventListener('click', async () => {
+      const fileInput = document.getElementById('archivo')
+      if (!fileInput.files.length) {
+        alert('Selecciona un archivo primero')
+        return
+      }
+
+      // Simula subida
+      document.getElementById('status').textContent = 'Subiendo...'
+      await new Promise(r => setTimeout(r, 1000))
+
+      // Llama al endpoint /api/entregar para mandar la nota
+      const res = await fetch('/api/entregar', { method: 'POST' })
+      const data = await res.json()
+      if (data.ok) {
+        document.getElementById('status').textContent = '¡Entregado! Calificación 100/100'
+        document.getElementById('ding').play()
+      } else {
+        document.getElementById('status').textContent = 'Error al enviar'
+      }
+    })
+  </script>
+</body>
+</html>
